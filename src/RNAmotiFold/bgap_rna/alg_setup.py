@@ -72,10 +72,12 @@ class _AlgorithmCompilation:
                 | "RNAmotiFold_subopt"
                 | "RNAmoSh_subopt"
                 | "RNAmotiCes_subopt"
+                | "RNAmotiAlign_subopt"
                 | "RNAmotiFold_motmacro_pfc"
                 | "RNAmotiFold_motmacro_subopt"
                 | "RNAmoSh_motmacro_subopt"
                 | "RNAmotiCes_motmacro_subopt"
+                | "RNAmotiAlign_motmacro_subopt"
             ):
                 options: list[str] = ["-t"]
             case _:
@@ -86,10 +88,14 @@ class _AlgorithmCompilation:
 
     @property
     def gap_file(self) -> str:
-        if "pfc" in self.algorithm or "subopt" in self.algorithm:
+        # This is a bit of mess rn, maybe I should move each algorithm into its own gap-file ?
+        if "RNAmotiAlign" in self.algorithm:
+            if "pfc" in self.algorithm or "subopt" in self.algorithm:
+                return "RNAmotiAlign_subopt_pfc.gap"
+            else:
+                return "RNAmotiAlign.gap"
+        elif "pfc" in self.algorithm or "subopt" in self.algorithm:
             return "RNAmotiFold_subopt_pfc.gap"
-        elif "RNAmotiAlign" in self.algorithm:
-            return "RNAmotiAlign.gap"
         else:
             return "RNAmotiFold.gap"
 

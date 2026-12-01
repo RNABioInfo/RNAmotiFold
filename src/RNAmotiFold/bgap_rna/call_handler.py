@@ -40,7 +40,7 @@ def _set_algorithm_binary(
     pfc: bool,
     basepairs: AllowLonelyBP,
 ) -> str:
-    if algorithm == AlgorithmType.RNAMOTIALIGN and (subopt or pfc):
+    if algorithm == AlgorithmType.RNAMOTIALIGN and pfc:
         raise NotImplementedError(
             "RNAmotiAlign is not available with subopt or partition function implementations"
         )

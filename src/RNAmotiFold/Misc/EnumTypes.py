@@ -80,10 +80,11 @@ class AvailableBinaries(Enum):
     RNAMOTIFOLD_SUBOPT = "RNAmotiFold_subopt"
     RNAMOSH_SUBOPT = "RNAmoSh_subopt"
     RNAMOTICES_SUBOPT = "RNAmotiCes_subopt"
+    RNAMOTIALIGN_SUBOPT = "RNAmotiAlign_subopt"
     RNAMOTIFOLD_MOTIFLP_SUBOPT = "RNAmotiFold_motmacro_subopt"
     RNAMOSH_MOTIFLP_SUBOPT = "RNAmoSh_motmacro_subopt"
     RNAMOTICES_MOTIFLP_SUBOPT = "RNAmotiCes_motmacro_subopt"
-
+    RNAMOTIALIGN_MOTIFLP_SUBOPT = "RNAmotiAlign_motmacro_subopt"
 
 def GetProcessType(Algorithm: AlgorithmType) -> ProcessType:
     match Algorithm:
