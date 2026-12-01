@@ -40,12 +40,10 @@ def _set_algorithm_binary(
     pfc: bool,
     basepairs: AllowLonelyBP,
 ) -> str:
-    if algorithm == AlgorithmType.RNAMOTIALIGN:
-        if subopt or pfc:
-            raise NotImplementedError(
-                "RNAmotiAlign is not available with subopt or partition function implementations"
-            )
-        return "RNAmotiAlign"
+    if algorithm == AlgorithmType.RNAMOTIALIGN and (subopt or pfc):
+        raise NotImplementedError(
+            "RNAmotiAlign is not available with subopt or partition function implementations"
+        )
     match (basepairs, subopt, pfc):
         case (2, False, False):
             alg = algorithm.value + "Motmicro"

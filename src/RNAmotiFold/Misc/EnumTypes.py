@@ -70,6 +70,7 @@ class AvailableBinaries(Enum):
     RNAMOTIFOLD_MOTIFLP = "RNAmotiFoldMotmicro"
     RNAMOSH_MOTIFLP = "RNAmoShMotmicro"
     RNAMOTICES_MOTIFLP = "RNAmotiCesMotmicro"
+    RNAMOTIALIGN_MOTIFLP = "RNAmotiAlignMotmicro"
     RNAMOTIFOLD_PFC = "RNAmotiFold_pfc"
     RNAMOSH_PFC = "RNAmoSh_pfc"
     RNAMOTICES_PFC = "RNAmotiCes_pfc"

@@ -54,6 +54,7 @@ class _AlgorithmCompilation:
                 | "RNAmoShMotmicro"
                 | "RNAmotiCesMotmicro"
                 | "RNAmotiAlign"
+                | "RNAmotiAlignMotmicro"
             ):
                 options: list[str] = [
                     "-t",
@@ -87,7 +88,7 @@ class _AlgorithmCompilation:
     def gap_file(self) -> str:
         if "pfc" in self.algorithm or "subopt" in self.algorithm:
             return "RNAmotiFold_subopt_pfc.gap"
-        elif self.algorithm == "RNAmotiAlign":
+        elif "RNAmotiAlign" in self.algorithm:
             return "RNAmotiAlign.gap"
         else:
             return "RNAmotiFold.gap"
@@ -164,6 +165,10 @@ class _AlgorithmCompilation:
 
 def work_func(comp_obj: _AlgorithmCompilation) -> CompilationResult:
     try:
+        logger.debug(
+            f"Compiling {comp_obj.algorithm} with gapcM at {comp_obj.gapcM_path}"
+        )
+        logger.debug(f"Using call {comp_obj.compile_call} for compilation")
         subprocess.run(
             comp_obj.compile_call,
             check=True,
@@ -228,7 +233,7 @@ def setup_algorithms(
     perl_path: Path | None,
     make_path: Path | None,
     algorithms: list[str],
-    poolboys: pos_int,
+    poolboys: int,
 ) -> bool:
     compilation_list: list[_AlgorithmCompilation] = []
     # Create and list AlgorithmCompilation Objects for each algorithm we want to compile
