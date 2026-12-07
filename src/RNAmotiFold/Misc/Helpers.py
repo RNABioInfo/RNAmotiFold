@@ -16,6 +16,8 @@ def flatten(xss: list[list[T]]) -> list[T]:
 
 
 def interval_check(
-    LowerBound: IntervalValue, UpperBound: IntervalValue, Value: IntervalValue
+    LowerBound: IntervalValue,
+    UpperBound: IntervalValue,
+    Value: IntervalValue,
 ) -> bool:
     return bool(LowerBound <= Value <= UpperBound)

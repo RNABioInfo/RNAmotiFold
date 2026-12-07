@@ -24,7 +24,9 @@ try:
         / "motifs"
         / "get_rna3d_motifs.py"
     )
-    _spec = _importlib.spec_from_file_location("uniteractive_update", _script_dir)
+    _spec = _importlib.spec_from_file_location(
+        "uniteractive_update", _script_dir
+    )
     if _spec is None or _spec.loader is None:
         raise ImportError("Submodule RNALoops was not correctly cloned.")
     _motifs = _importlib.module_from_spec(_spec)
@@ -39,9 +41,15 @@ except FileNotFoundError:
     )
 
 
-_RNAMOTIFOLD_CONFIG_DIR: Path = Path.joinpath(RNAMOTIFOLD_ROOT_DIR, "configs")
-RNAMOTIFOLD_DEFAULTS_CONFIG = Path.joinpath(_RNAMOTIFOLD_CONFIG_DIR, "defaults.ini")
-RNAMOTIFOLD_INSTALL_CONFIG: Path = Path.joinpath(_RNAMOTIFOLD_CONFIG_DIR, "install.ini")
+_RNAMOTIFOLD_CONFIG_DIR: Path = Path.joinpath(
+    RNAMOTIFOLD_ROOT_DIR, "configs"
+)
+RNAMOTIFOLD_DEFAULTS_CONFIG = Path.joinpath(
+    _RNAMOTIFOLD_CONFIG_DIR, "defaults.ini"
+)
+RNAMOTIFOLD_INSTALL_CONFIG: Path = Path.joinpath(
+    _RNAMOTIFOLD_CONFIG_DIR, "install.ini"
+)
 RNAMOTIFOLD_BIN: Path = Path.joinpath(RNAMOTIFOLD_ROOT_DIR, "bin")
 RNAMOTIFOLD_BIN.mkdir(exist_ok=True, parents=True)
 RNALOOPS_PATH: Path = _check_submodule("RNALoops")

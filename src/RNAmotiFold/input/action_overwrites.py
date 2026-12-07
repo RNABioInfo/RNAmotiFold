@@ -20,7 +20,9 @@ these checks. The check functions are used to check if the given input is valid 
 
 
 class VersionParser(argparse.Action):
-    def __init__(self, option_strings: str, dest: str, **kwargs: Any) -> None:
+    def __init__(
+        self, option_strings: str, dest: str, **kwargs: Any
+    ) -> None:
         super().__init__(option_strings, dest, **kwargs)
 
     def __call__(
@@ -50,7 +52,9 @@ class VersionParser(argparse.Action):
 
 
 class MotifFileCheck(argparse.Action):
-    def __init__(self, option_strings: str, dest: str, **kwargs: Any) -> None:
+    def __init__(
+        self, option_strings: str, dest: str, **kwargs: Any
+    ) -> None:
         super().__init__(option_strings, dest, **kwargs)
 
     def __call__(
@@ -78,7 +82,9 @@ class MotifFileCheck(argparse.Action):
 
 
 class LogCheck(argparse.Action):
-    def __init__(self, option_strings: str, dest: str, **kwargs: Any) -> None:
+    def __init__(
+        self, option_strings: str, dest: str, **kwargs: Any
+    ) -> None:
         super().__init__(option_strings, dest, **kwargs)
 
     def __call__(
@@ -105,7 +111,9 @@ class LogCheck(argparse.Action):
 
 
 class FloatCheck(argparse.Action):
-    def __init__(self, option_strings: str, dest: str, **kwargs: Any) -> None:
+    def __init__(
+        self, option_strings: str, dest: str, **kwargs: Any
+    ) -> None:
         super().__init__(option_strings, dest, **kwargs)
 
     def __call__(
@@ -133,7 +141,9 @@ class FloatCheck(argparse.Action):
 
 
 class MotifListCheck(argparse.Action):
-    def __init__(self, option_strings: str, dest: str, **kwargs: Any) -> None:
+    def __init__(
+        self, option_strings: str, dest: str, **kwargs: Any
+    ) -> None:
         super().__init__(option_strings, dest, **kwargs)
 
     def __call__(
@@ -161,7 +171,9 @@ class MotifListCheck(argparse.Action):
 
 
 class ConfigCheck(argparse.Action):
-    def __init__(self, option_strings: str, dest: str, **kwargs: Any) -> None:
+    def __init__(
+        self, option_strings: str, dest: str, **kwargs: Any
+    ) -> None:
         super().__init__(option_strings, dest, **kwargs)
 
     def __call__(
@@ -178,11 +190,15 @@ class ConfigCheck(argparse.Action):
         elif Path(str(values)).resolve().is_file():
             setattr(namespace, self.dest, Path(str(values)))
         else:
-            raise FileNotFoundError(f"Could not find specified config file {values}")
+            raise FileNotFoundError(
+                f"Could not find specified config file {values}"
+            )
 
 
 class OutputFileCheck(argparse.Action):
-    def __init__(self, option_strings: str, dest: str, **kwargs: Any) -> None:
+    def __init__(
+        self, option_strings: str, dest: str, **kwargs: Any
+    ) -> None:
         super().__init__(option_strings, dest, **kwargs)
 
     def __call__(
@@ -219,9 +235,10 @@ class OutputFileCheck(argparse.Action):
         try:
             # To prevent "os" module calls from raising undesirable exceptions on
             # invalid pathnames, is_pathname_valid() is explicitly called first.
-            return Path(
-                pathname
-            ).resolve().parent.exists() and OutputFileCheck.is_path_creatable(pathname)
+            return (
+                Path(pathname).resolve().parent.exists()
+                and OutputFileCheck.is_path_creatable(pathname)
+            )
         except OSError:
             loggers.error(
                 f"Given output file path: {pathname} is neither a file nor a dictionary that the current user can edit, defaulting to outputting to stdout"
@@ -244,7 +261,9 @@ class OutputFileCheck(argparse.Action):
                         )
                     return value
                 else:
-                    raise FileNotFoundError("Given path is not a valid path.")
+                    raise FileNotFoundError(
+                        "Given path is not a valid path."
+                    )
             case Sequence():
                 raise TypeError(
                     "Unsupported output file path was invalid of type, trying using a string"
@@ -252,7 +271,9 @@ class OutputFileCheck(argparse.Action):
 
 
 class AlgorithmMatching(argparse.Action):
-    def __init__(self, option_strings: str, dest: str, **kwargs: Any) -> None:
+    def __init__(
+        self, option_strings: str, dest: str, **kwargs: Any
+    ) -> None:
         super().__init__(option_strings, dest, **kwargs)
 
     def __call__(
@@ -297,7 +318,9 @@ class AlgorithmMatching(argparse.Action):
 
 
 class PathCheck(argparse.Action):
-    def __init__(self, option_strings: str, dest: str, **kwargs: Any) -> None:
+    def __init__(
+        self, option_strings: str, dest: str, **kwargs: Any
+    ) -> None:
         super().__init__(option_strings, dest, **kwargs)
 
     def __call__(
@@ -314,8 +337,12 @@ def PathCheckFunction(
     values: str | Sequence[Any] | Path | None,
 ) -> Path | None:
     if isinstance(values, (Path, str)):
-        answer = subprocess.run([f"{values}", "-v"], capture_output=True, check=True)
+        answer = subprocess.run(
+            [f"{values}", "-v"], capture_output=True, check=True
+        )
         if answer.returncode == 0:
             return Path(values).resolve()
         else:
-            raise RuntimeError(f"Set file could not be verified for {values!s}")
+            raise RuntimeError(
+                f"Set file could not be verified for {values!s}"
+            )

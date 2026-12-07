@@ -10,7 +10,7 @@ from RNAmotiFold.Misc.Helpers import interval_check
 
 @dataclass(frozen=True)
 class SubOptEnergy:
-    subopt_energy: pos_decimal | None = None
+    subopt_energy: Decimal
     subopt_mode: SubOptMode = SubOptMode.PERCENT
 
     @property

@@ -13,9 +13,6 @@ from RNAmotiFold.Misc.EnumTypes import (
 )
 from RNAmotiFold.Misc.ValueObjects import (
     SubOptEnergy,
-    fraction,
-    limited_temperature,
-    pos_int,
 )
 
 from RNAmotiFold import RNAMOTIFOLD_ROOT_DIR
@@ -85,17 +82,17 @@ class MainCall:
 def make_main_call(
     motif_source: MotifSource,
     motif_orientation: MotifOrientation,
-    temperature: limited_temperature,
+    temperature: float,
     version: str,
     pfc: bool,
     subopt: bool,
     subopt_opts: SubOptEnergy,
-    low_prob_filter: fraction,
-    kvalue: pos_int,
+    low_prob_filter: float,
+    kvalue: int,
     algorithm: AlgorithmType,
     shape_level: ShapeLevel,
     motif_weight: Decimal,
-    motif_fraction: fraction,
+    motif_fraction: float,
     basepairs: AllowLonelyBP,
 ) -> MainCall:
     """Automatic call setter. The function checks the set algorithm and builds a call string based on it."""

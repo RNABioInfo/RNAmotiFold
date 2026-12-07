@@ -81,7 +81,9 @@ def get_cmdarguments() -> ScriptParameters:
     parser.add_argument(
         "-f",
         "--single-motif",
-        default=config.getboolean(config.default_section, "single_motif_mode"),
+        default=config.getboolean(
+            config.default_section, "single_motif_mode"
+        ),
         action="store_true",
         dest="single_motif_mode",
         help="Enables single-motif mode rediction mode, instead of all motifs being predicted at once they are each predicted separately.",
@@ -238,14 +240,18 @@ def get_cmdarguments() -> ScriptParameters:
         dest="replace_hairpins",
         help="If set, instead of appending custom hairpins to the chosen RNA 3D Motif Atlas/Rfam sequences they will fully replace them.",
         action="store_true",
-        default=config.getboolean(config.default_section, "replace_hairpins"),
+        default=config.getboolean(
+            config.default_section, "replace_hairpins"
+        ),
     )
     parser.add_argument(
         "--replace-internals",
         dest="replace_internals",
         help="If set, instead of appending custom internals to the chosen RNA 3D Motif Atlas/Rfam sequences they will fully replace them.",
         action="store_true",
-        default=config.getboolean(config.default_section, "replace_internals"),
+        default=config.getboolean(
+            config.default_section, "replace_internals"
+        ),
     )
     parser.add_argument(
         "--replace-bulges",
@@ -347,7 +353,9 @@ def get_install_arguments() -> InstallParameters:
         nargs="?",
         action=PathCheck,
         dest="gapcM_path",
-        default=install_config.get(install_config.default_section, "gapcM_path"),
+        default=install_config.get(
+            install_config.default_section, "gapcM_path"
+        ),
         type=Path,
         help="Modified Bellmans GAP compiler path, used for compiling algorithms. If not set the script will try to find a gapcM with 'shutil.which' and command -v gapcM",
     )
@@ -356,7 +364,9 @@ def get_install_arguments() -> InstallParameters:
         nargs="?",
         dest="perl_path",
         action=PathCheck,
-        default=install_config.get(install_config.default_section, "perl_path"),
+        default=install_config.get(
+            install_config.default_section, "perl_path"
+        ),
         type=Path,
         help="Perl interpreter path, used for compilation algorithms. If not set the script will try to find a perl interpreter with 'shutil.which' and command -v perl",
     )
@@ -365,7 +375,9 @@ def get_install_arguments() -> InstallParameters:
         nargs="?",
         dest="make_path",
         action=PathCheck,
-        default=install_config.get(install_config.default_section, "make_path"),
+        default=install_config.get(
+            install_config.default_section, "make_path"
+        ),
         type=Path,
         help="Path for make utility, used for compiling algorithms. If not set the script will try to find make with 'shutil.which' and command -v make",
     )
@@ -374,7 +386,9 @@ def get_install_arguments() -> InstallParameters:
         "--parallel-processes",
         help="Specify how many algorithms may be compiled in parallel.",
         type=pos_int,
-        default=install_config.get(install_config.default_section, "workers"),
+        default=install_config.get(
+            install_config.default_section, "workers"
+        ),
         dest="workers",
     )
     parser.add_argument(

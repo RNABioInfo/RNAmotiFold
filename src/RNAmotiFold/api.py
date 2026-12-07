@@ -770,7 +770,9 @@ def _predict(
         subopt=subopt,
         motif_source=MotifSource(motif_source),
         motif_orientation=MotifOrientation(motif_orientation),
-        subopt_opts=SubOptEnergy(pos_decimal(subopt_energy), SubOptMode(subopt_mode)),
+        subopt_opts=SubOptEnergy(
+            pos_decimal(subopt_energy), SubOptMode(subopt_mode)
+        ),
         kvalue=pos_int(kvalue),
         shape_level=ShapeLevel(shape_level),
         pfc=pfc,
@@ -815,7 +817,9 @@ def _predict(
         rt_args.single_motif_mode,
     )
 
-    inputs = get_input(main_call, motif_calls, rt_args.process_type, input, id)
+    inputs = get_input(
+        main_call, motif_calls, rt_args.process_type, input, id
+    )
 
     subprocess_manager = subprocess_handler.make_handler(
         rt_args.workers,

@@ -38,7 +38,9 @@ class _AlgorithmCompilation:
         self._make_path: Path | None = make_path
 
     def move(self, source_dir: Path, destination_dir: Path) -> None:
-        logger.debug(f"Moving {self.algorithm} from {source_dir} to {destination_dir}")
+        logger.debug(
+            f"Moving {self.algorithm} from {source_dir} to {destination_dir}"
+        )
         source_file: Path = source_dir.joinpath(self.algorithm)
         destination_file: Path = destination_dir.joinpath(self.algorithm)
         shutil.move(source_file, destination_file)
@@ -103,43 +105,39 @@ class _AlgorithmCompilation:
     def compile_call(self) -> list[str]:
         call: list[str] = []
         call.append(str(self.gapcM_path.resolve()))
-        call.extend(
-            (
-                *self.algorithm_options,
-                "-i",
-                f"{self.algorithm}",
-                "-o",
-                f"{self.algorithm}.cc",
-                self.gap_file,
-            )
-        )
+        call.extend((
+            *self.algorithm_options,
+            "-i",
+            f"{self.algorithm}",
+            "-o",
+            f"{self.algorithm}.cc",
+            self.gap_file,
+        ))
         return call
 
     @property
     def add_options_call(self) -> list[str]:
         call: list[str] = []
-        perlscript_path: str = str(Path("Misc") / "Applications" / "addRNAoptions.pl")
-        makefile_path = f"{self.algorithm}.mf"
-        call.extend(
-            (
-                str(self.perl_path.resolve()),
-                perlscript_path,
-                makefile_path,
-                "0",
-            )
+        perlscript_path: str = str(
+            Path("Misc") / "Applications" / "addRNAoptions.pl"
         )
+        makefile_path = f"{self.algorithm}.mf"
+        call.extend((
+            str(self.perl_path.resolve()),
+            perlscript_path,
+            makefile_path,
+            "0",
+        ))
         return call
 
     @property
     def make_call(self) -> list[str]:
         call: list[str] = []
-        call.extend(
-            (
-                str(self.make_path.resolve()),
-                "-f",
-                f"{self.algorithm}.mf",
-            )
-        )
+        call.extend((
+            str(self.make_path.resolve()),
+            "-f",
+            f"{self.algorithm}.mf",
+        ))
         return call
 
     @property
@@ -165,7 +163,9 @@ class _AlgorithmCompilation:
     @property
     def make_path(self) -> Path:
         if self._make_path is None:
-            self._make_path = RNAmotiFold.input.dependency_finder.find("make")
+            self._make_path = RNAmotiFold.input.dependency_finder.find(
+                "make"
+            )
         return self._make_path
 
 
@@ -219,7 +219,8 @@ def work_func(comp_obj: _AlgorithmCompilation) -> CompilationResult:
             ]
         ]
         generated_files: list[Path] = [
-            RNAmotiFold.RNALOOPS_PATH.joinpath(x).resolve() for x in filenames
+            RNAmotiFold.RNALOOPS_PATH.joinpath(x).resolve()
+            for x in filenames
         ]
         for file in generated_files:
             if file.exists():
@@ -244,7 +245,9 @@ def setup_algorithms(
     compilation_list: list[_AlgorithmCompilation] = []
     # Create and list AlgorithmCompilation Objects for each algorithm we want to compile
     for algorithm in algorithms:
-        new_obj = _AlgorithmCompilation(algorithm, gapcM_path, perl_path, make_path)
+        new_obj = _AlgorithmCompilation(
+            algorithm, gapcM_path, perl_path, make_path
+        )
         compilation_list.append(new_obj)
 
     The_Pool = multiprocessing.Pool(
@@ -254,8 +257,8 @@ def setup_algorithms(
     joblist: list[multiprocessing.pool.AsyncResult[CompilationResult]] = []
 
     for job in compilation_list:
-        obj: multiprocessing.pool.AsyncResult[CompilationResult] = The_Pool.apply_async(
-            work_func, (job,)
+        obj: multiprocessing.pool.AsyncResult[CompilationResult] = (
+            The_Pool.apply_async(work_func, (job,))
         )
         joblist.append(obj)
     The_Pool.close()
@@ -272,7 +275,9 @@ def setup_algorithms(
         cleared = [obj.obj for obj in results if obj.success]
         logger.info("All compilations successfull, moving binaries...")
         for comp_obj in cleared:
-            comp_obj.move(RNAmotiFold.RNALOOPS_PATH, RNAmotiFold.RNAMOTIFOLD_BIN)
+            comp_obj.move(
+                RNAmotiFold.RNALOOPS_PATH, RNAmotiFold.RNAMOTIFOLD_BIN
+            )
         return True
 
 
@@ -286,7 +291,9 @@ def get_dependency(
     if path is None or path == "":
         return RNAmotiFold.input.dependency_finder.find(dependency)
     else:
-        return Path(configurer.get(configurer.default_section, f"{dependency}_path"))
+        return Path(
+            configurer.get(configurer.default_section, f"{dependency}_path")
+        )
 
 
 def main(
@@ -299,7 +306,9 @@ def main(
     """main setup function that checks for the gap compiler, installs it if necessary, fetches newest motif sequences and (re)compiles all preset algorithms (RNAmotiFold, RNAmoSh, RNAmotiCes)"""
     config = configparser.ConfigParser(allow_no_value=True)
     with open(RNAmotiFold.RNAMOTIFOLD_INSTALL_CONFIG, "r+") as of:
-        config.read_file(of, source=str(RNAmotiFold.RNAMOTIFOLD_INSTALL_CONFIG))
+        config.read_file(
+            of, source=str(RNAmotiFold.RNAMOTIFOLD_INSTALL_CONFIG)
+        )
     # Ensure we have some GAPC path set somewhere
     if gapcM_path is None:
         gapcM_path = get_dependency(config, "gapcM")
@@ -322,11 +331,12 @@ def main(
         config.set(config.default_section, "make_path", str(make_path))
         with open(RNAmotiFold.RNAMOTIFOLD_INSTALL_CONFIG, "w+") as of:
             config.write(of)
-        logger.info("Algorithms are all set up, you can now use RNAmotiFold")
+        logger.info(
+            "Algorithms are all set up, you can now use RNAmotiFold"
+        )
         return 0
     else:
         logger.critical(
             "Something went wrong compiling the RNAmotiFold algorithms, please check outputs"
         )
         return 1
-

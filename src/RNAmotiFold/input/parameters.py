@@ -53,13 +53,13 @@ class ScriptParameters:
     subopt: bool
     motif_source: MotifSource
     motif_orientation: MotifOrientation
-    kvalue: pos_int
+    kvalue: int
     shape_level: ShapeLevel
     subopt_opts: SubOptEnergy
-    temperature: limited_temperature
+    temperature: float
     basepairs: AllowLonelyBP
     pfc: bool
-    low_prob_filter: fraction
+    low_prob_filter: float
     custom_hairpins: Path | None
     custom_internals: Path | None
     custom_bulges: Path | None
@@ -68,13 +68,13 @@ class ScriptParameters:
     replace_bulges: bool
     loglevel: str
     logfile: Path | None
-    workers: pos_int
+    workers: int
     separator: str
     version: str
     single_motif_mode: bool
     motif_list: str
     motif_weight: Decimal
-    motif_fraction: fraction
+    motif_fraction: float
 
     def __repr__(self) -> str:
         classname = type(self).__name__
@@ -160,8 +160,10 @@ class ScriptParameters:
         confs.set(
             section_name,
             "algorithm",
-            AlgorithmMatching.algorithm_matching_function(
-                confs.get(section_name, "algorithm")
+            str(
+                AlgorithmMatching.algorithm_matching_function(
+                    confs.get(section_name, "algorithm")
+                )
             ),
         )
         confs.set(
