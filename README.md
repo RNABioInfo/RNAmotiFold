@@ -31,12 +31,17 @@ Or build the image by calling the following from inside the RNAmotiFold director
 `docker build -t rnamotifold .`
 
 You can then directly pass commands to the container which returns the results directly to your stdout, like so:
+
 `docker run docker run rnabioinfo/rnamotifold:latest [your RNAmotiFold command here]`
 
 A example docker command would then look something like this:
-`docker run rnabioinfo/rnamotifold:latest RNAmotiFold GGGGAGACCC`
+
+`docker run rnabioinfo/rnamotifold:latest RNAmotiFold -k 5 GCCGGCCACACCUACGGGGCCUGGUUAGUACCUGGGAAACCUGGGAAUACCAGGUGCCGGC`
+
+
 Alternatively, RNAmotiCes is also available through the docker container:
-`docker run rnabioinfo/rnamotifold:latest RNAmotiCes GGGGAGACCC`
+
+`docker run rnabioinfo/rnamotifold:latest RNAmotiCes --pfc GCCGGCCACACCUACGGGGCCUGGUUAGUACCUGGGAAACCUGGGAAUACCAGGUGCCGGC`
 
 Everything will be set up from source in the container and always uses the newest available versions of both RNAmotiFold and the gapcM.
 ---
