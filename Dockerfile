@@ -18,7 +18,7 @@ ENV PATH="/Build/bin/:$PATH"
 
 RUN . ./Build/bin/activate && pip install .
 
-RUN . ./Build/bin/activate && RNAmotiFold_installer
+RUN . ./Build/bin/activate && RNAmotiFold_installer --gapcM ../gapcM/gapcM
 RUN mv ./Build/bin/RNAmotiFold ../bin/
 RUN mv ./Build/bin/RNAmotiCes ../bin/
 RUN mv ./Build/bin/RNAmotiAlign ../bin/

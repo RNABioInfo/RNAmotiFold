@@ -24,10 +24,16 @@ Installation Guide:
 2. RNAmotiFold is now ready to use in the virtual environment it was installed in, either on the command line by directly calling `RNAmotiFold`, `RNAmotices`, `RNAmoSh`, or `RNAmotiAlign` or in your python scripts. Simply `import RNAmotiFold` and you will be able to call `RNAmotiFold.rnamotifold`, `RNAmotiFold.rnamotices`, `RNAmotiFold.rnamotices_pfc`, etc. directly from your python script.
 
 Dockerfile installation guide: 
-`docker build -t rnamotifold .`
-from inside the RNAmotiFold directory. Everything will be set  up from source in there and always uses the newest available versions of both RNAmotiFold and the gapcM.
-A downloadable image from DockerHub will also be available in the near future. Reducing docker image size is a concern I will deal with in the future as well.
+You can either pull the docker image from docker hub using:
+`docker image pull rnabioinfo/rnamotifold:latest`
 
+Or build the image by calling the following from inside the RNAmotiFold directory after cloning it from GitHub:
+`docker build -t rnamotifold .`
+
+You can then directly pass commands to the container which returns the results directly to your stdout, like so:
+`docker run docker run rnabioinfo/rnamotifold:latest [your RNAmotiFold command here]`
+
+Everything will be set up from source in the container and always uses the newest available versions of both RNAmotiFold and the gapcM.
 ---
 
 # Notes
